@@ -54,13 +54,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#D4AF60] mb-4">
               Area of Practise
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#E5D7BC]/80 font-sans">
+            <ul className="space-y-3 text-xs text-[#E5D7BC]/80 font-sans">
               {PRACTICE_AREAS.map((p) => (
                 <li key={p.id}>
                   <button
                     type="button"
                     onClick={() => handleNavClick('home', 'practice')}
-                    className="hover:text-[#D4AF60] transition-colors block text-left cursor-pointer break-words leading-snug"
+                    className="hover:text-[#D4AF60] transition-colors block text-left cursor-pointer leading-relaxed max-w-[240px]"
                   >
                     {p.title}
                   </button>
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Back to top Row */}
-        <div className="mt-12 pt-6 border-t border-[#E5D7BC]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E5D7BC]/75">
+        <div className="mt-12 pt-6 border-t border-[#E5D7BC]/20 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E5D7BC]/75">
           <div className="text-xs text-[#E5D7BC]/60 font-mono">
             Bombay Litigation And Corporate Co. (BLAC Co.)
           </div>
@@ -158,11 +158,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Copyright & Credit Row */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E5D7BC]/80 pt-4 border-t border-[#E5D7BC]/20">
-          <div>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#E5D7BC]/80 pt-6 border-t border-[#E5D7BC]/20">
+          <div className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} BLAC Co. Bombay Litigation And Corporate Co. All rights reserved.
           </div>
-          <div>
+          <div className="text-center sm:text-right">
             Designed and developed by{' '}
             <a
               href="https://www.uniboxx.in"

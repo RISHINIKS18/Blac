@@ -437,7 +437,7 @@ export const CareerContactSection: React.FC = () => {
                   </label>
                   <input
                     type="text"
-                    placeholder="Link to CV (Google Drive, LinkedIn) or attach via careers@blacfirm.com"
+                    placeholder="Link to CV (Google Drive, LinkedIn) or attach via litigation@blac.co.in"
                     className="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E5D7BC] text-sm text-[#0D2E3A] rounded-sm focus:outline-none focus:border-[#0C3844]"
                   />
                 </div>
