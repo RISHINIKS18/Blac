@@ -97,14 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 text-left cursor-pointer"
               aria-label="BLAC firm homepage"
             >
-              {/* Modern spiral / balance legal icon */}
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#0D2E3A]/25 flex items-center justify-center shrink-0 bg-[#FAF6EC] text-[#0D2E3A] group-hover:border-[#0D2E3A] transition-colors">
-                <svg className="w-5 h-5 text-[#0D2E3A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                  <circle cx="12" cy="12" r="9" strokeOpacity="0.4" />
-                  <path d="M12 3a9 9 0 0 1 9 9 6 6 0 0 1-6 6 3 3 0 0 1-3-3" strokeLinecap="round" />
-                  <circle cx="12" cy="12" r="2" fill="currentColor" />
-                </svg>
-              </div>
+              <img src="/logo/blac-icon.svg" alt="" className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg shrink-0" />
               <div className="flex flex-col">
                 <span className="font-serif tracking-[0.24em] text-lg sm:text-xl font-bold uppercase text-[#0D2E3A] leading-none">
                   B L A C <span className="font-light text-[#9A7228]">C O.</span>

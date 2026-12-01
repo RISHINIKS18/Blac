@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { PRACTICE_AREAS } from '../data/firmData';
 
 interface FooterProps {
@@ -31,9 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-sm bg-[#0C3844] flex items-center justify-center border border-[#9A7228]/40 shadow-xs">
-                <Shield className="w-5 h-5 text-[#D4AF60]" />
-              </div>
+              <img src="/logo/blac-icon.svg" alt="" className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg shrink-0 border border-[#E5C178]/40" />
               <span className="font-serif tracking-tight text-2xl font-bold text-[#FAF6EC]">
                 BLAC <span className="font-sans font-light text-sm ml-1.5 uppercase tracking-widest text-[#D4AF60]">Co.</span>
               </span>
