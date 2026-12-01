@@ -14,7 +14,15 @@ import {
   Mail,
   Globe,
 } from 'lucide-react';
-import { FIRM_OVERVIEW_DATA, OFFICES_DATA } from '../data/firmData';
+import { FIRM_OVERVIEW_DATA, OFFICES_DATA, PRACTICE_AREAS } from '../data/firmData';
+
+// Category label above each practice title on the About page
+const ABOUT_PRACTICE_CATEGORY: Record<string, string> = {
+  'litigation': 'Dispute Resolution & Court Advocacy',
+  'corporate': 'Transactional Leadership & Governance',
+  'adr': 'Commercial Dispute Resolution',
+  'real-estate': 'Property & Infrastructure Advisory',
+};
 
 interface AboutPageProps {
   onNavigateHome: (sectionId?: string) => void;
@@ -145,110 +153,63 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onOpenCons
               </div>
 
               <div className="space-y-6">
-                {/* 1. Litigation */}
-                <div className="bg-[#FFFDF9] border border-[#E5D7BC] rounded-sm p-6 sm:p-7 shadow-xs space-y-4">
-                  <div className="flex items-center gap-3 border-b border-[#E5D7BC] pb-3">
-                    <div className="w-8 h-8 rounded-xs bg-[#0C3844] text-[#E5C178] flex items-center justify-center font-serif font-bold text-sm shrink-0">
-                      1
+                {PRACTICE_AREAS.map((practice, idx) => {
+                  // Shown only where the home-page summary is not already the start of the full text
+                  const showSummary = !practice.fullDesc.startsWith(practice.shortDesc);
+                  return (
+                    <div
+                      key={practice.id}
+                      id={`about-practice-${practice.id}`}
+                      className="bg-[#FFFDF9] border border-[#E5D7BC] rounded-sm p-6 sm:p-7 shadow-xs space-y-4"
+                    >
+                      <div className="flex items-start gap-3 border-b border-[#E5D7BC] pb-3">
+                        <div className="w-8 h-8 rounded-xs bg-[#0C3844] text-[#E5C178] flex items-center justify-center font-serif font-bold text-sm shrink-0 mt-0.5">
+                          {idx + 1}
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A7228] block font-semibold">
+                            {ABOUT_PRACTICE_CATEGORY[practice.id] ?? 'Legal Counsel'}
+                          </span>
+                          <h4 className="font-serif font-bold text-xl text-[#0D2E3A] leading-snug">
+                            {practice.title}
+                          </h4>
+                          <p className="text-xs text-[#9A7228] font-medium tracking-wide italic leading-snug mt-1">
+                            {practice.focusLine}
+                          </p>
+                        </div>
+                      </div>
+
+                      {showSummary && (
+                        <div className="bg-[#FAF6EC] border border-[#E5D7BC] p-3.5 rounded-xs">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#9A7228] block mb-1">
+                            Main Page Summary:
+                          </span>
+                          <p className="text-xs sm:text-sm text-[#334155] leading-relaxed italic font-sans">
+                            &ldquo;{practice.shortDesc}&rdquo;
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="text-sm text-[#334155] leading-relaxed font-sans space-y-3">
+                        {practice.fullDesc.split('\n\n').map((para, pIdx) => (
+                          <p key={pIdx}>{para}</p>
+                        ))}
+                      </div>
+
+                      {practice.notableDeals && practice.notableDeals.trim() !== '' && (
+                        <div className="px-3.5 py-2.5 bg-[#F5EEDC] border-l-2 border-[#9A7228] rounded-r-sm space-y-0.5">
+                          <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-[#0D2E3A] uppercase tracking-wider">
+                            <Award className="w-3.5 h-3.5 text-[#9A7228] shrink-0" />
+                            <span>Representative Benchmark Judgement</span>
+                          </div>
+                          <p className="text-xs text-[#334155] font-medium leading-snug">
+                            {practice.notableDeals}
+                          </p>
+                        </div>
+                      )}
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A7228] block font-semibold">
-                        Dispute Resolution &amp; Court Advocacy
-                      </span>
-                      <h4 className="font-serif font-bold text-xl text-[#0D2E3A]">
-                        Litigation
-                      </h4>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-[#334155] leading-relaxed font-sans">
-                    Commanding advocacy spearheaded by Partner Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums. Our practice covers the complete litigation process, from legal advice and drafting to representation, hearings, and resolution of disputes.
-                  </p>
-
-                  <div className="px-3.5 py-2.5 bg-[#F5EEDC] border-l-3 border-[#9A7228] rounded-r-xs flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#9A7228] shrink-0" />
-                    <span className="text-xs font-semibold text-[#0D2E3A]">
-                      Representative Benchmark Judgement &ndash; Reunion Private Limited vs Reserve Bank Of India And Anr on 26 October, 2026
-                    </span>
-                  </div>
-                </div>
-
-                {/* 2. Corporate */}
-                <div className="bg-[#FFFDF9] border border-[#E5D7BC] rounded-sm p-6 sm:p-7 shadow-xs space-y-4">
-                  <div className="flex items-center gap-3 border-b border-[#E5D7BC] pb-3">
-                    <div className="w-8 h-8 rounded-xs bg-[#0C3844] text-[#E5C178] flex items-center justify-center font-serif font-bold text-sm shrink-0">
-                      2
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A7228] block font-semibold">
-                        Transactional Leadership &amp; Governance
-                      </span>
-                      <h4 className="font-serif font-bold text-xl text-[#0D2E3A]">
-                        Corporate
-                      </h4>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-[#334155] leading-relaxed font-sans">
-                    Headed by Ms. Shirin Hormuzdi with over two decades of transactional leadership, our corporate department advises multinational corporations, public sector undertakings, and private developers on sophisticated conveyancing, bespoke contracts, non-disclosure agreements, title reports, and corporate governance.
-                  </p>
-                </div>
-
-                {/* 3. Arbitration & ADR */}
-                <div className="bg-[#FFFDF9] border border-[#E5D7BC] rounded-sm p-6 sm:p-7 shadow-xs space-y-4">
-                  <div className="flex items-center gap-3 border-b border-[#E5D7BC] pb-3">
-                    <div className="w-8 h-8 rounded-xs bg-[#0C3844] text-[#E5C178] flex items-center justify-center font-serif font-bold text-sm shrink-0">
-                      3
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A7228] block font-semibold">
-                        Commercial Dispute Resolution
-                      </span>
-                      <h4 className="font-serif font-bold text-xl text-[#0D2E3A]">
-                        Arbitration &amp; ADR
-                      </h4>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#FAF6EC] border border-[#E5D7BC] p-3.5 rounded-xs">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#9A7228] block mb-1">
-                      Main Page Summary:
-                    </span>
-                    <p className="text-xs sm:text-sm text-[#334155] leading-relaxed italic font-sans">
-                      &ldquo;Experience in ongoing domestic arbitrations and mediation matters, with extensive representation in construction and infrastructure disputes, monetary claims, and a wide range of commercial and contractual matters, including proceedings relating to enforcement of arbitral awards.&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="text-sm text-[#334155] leading-relaxed font-sans space-y-3 pt-1">
-                    <p>
-                      Our Arbitration and Alternative Dispute Resolution practice focuses on the effective and efficient resolution of commercial and contractual disputes. The Firm is presently engaged in ongoing arbitration and mediation proceedings and has extensive experience in representing clients in construction and infrastructure arbitrations, as well as disputes arising from a wide range of commercial and contractual arrangements.
-                    </p>
-                    <p>
-                      Our experience includes advising and representing clients at various stages of arbitral proceedings, including pre-arbitration strategy, invocation of arbitration, drafting of pleadings and applications, evidence, cross-examination, hearings, interim reliefs, and enforcement and challenge of arbitral awards. We also assist clients in mediation, conciliation and negotiated settlements, with an emphasis on achieving practical and commercially viable resolutions.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 4. Real estate, Redevelopment projects, construction contracts, conveyancing */}
-                <div className="bg-[#FFFDF9] border border-[#E5D7BC] rounded-sm p-6 sm:p-7 shadow-xs space-y-4">
-                  <div className="flex items-center gap-3 border-b border-[#E5D7BC] pb-3">
-                    <div className="w-8 h-8 rounded-xs bg-[#0C3844] text-[#E5C178] flex items-center justify-center font-serif font-bold text-sm shrink-0">
-                      4
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A7228] block font-semibold">
-                        Property &amp; Infrastructure Advisory
-                      </span>
-                      <h4 className="font-serif font-bold text-xl text-[#0D2E3A]">
-                        Real estate, Redevelopment projects, construction contracts, conveyancing
-                      </h4>
-                    </div>
-                  </div>
-
-                  <p className="text-sm text-[#334155] leading-relaxed font-sans">
-                    Our Real Estate practice covers the entire range of property-related legal work, including drafting and negotiation of development and construction agreements, turnkey project contracts, redevelopment arrangements, conveyance of property in favour of co-operative housing societies, and advising on property transactions. We represent developers, housing societies, and corporate clients in real estate matters across Mumbai and Maharashtra.
-                  </p>
-                </div>
+                  );
+                })}
               </div>
             </div>
           </div>

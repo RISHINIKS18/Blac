@@ -5,6 +5,8 @@ export interface PracticeArea {
   fullDesc: string;
   iconName: string;
   keyServices: string[];
+  /** Short line shown under the practice title (home cards and About page) */
+  focusLine: string;
   notableDeals?: string;
 }
 

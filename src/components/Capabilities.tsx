@@ -20,7 +20,6 @@ interface TitleCardMeta {
   roman: string;
   categoryTag: string;
   landmarkBadge: string;
-  accentQuote: string;
   photo: string;
   photoCaption: string;
 }
@@ -30,7 +29,6 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
     roman: 'I',
     categoryTag: 'TRIAL & APPELLATE ADVOCACY',
     landmarkBadge: 'Spearheaded by Partners Mr. Parag Sharma & Ms. Aditi Phatak',
-    accentQuote: 'Spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak',
     photo: '/BHC1.jpg',
     photoCaption: 'Advocates at Court Balcony',
   },
@@ -38,7 +36,6 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
     roman: 'II',
     categoryTag: 'TRANSACTIONAL LEADERSHIP',
     landmarkBadge: 'Headed by Ms. Shirin Hormuzdi',
-    accentQuote: 'Ms. Shirin Hormuzdi • Sophisticated Conveyancing • Bespoke Contracts & NDAs',
     photo: '/BHC4.jpg',
     photoCaption: 'Carved Colonnades & Pillars',
   },
@@ -46,7 +43,6 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
     roman: 'III',
     categoryTag: 'ARBITRATION & MEDIATION',
     landmarkBadge: 'Partner Parag Sharma • Construction & Infrastructure Disputes • Monetary Claims •',
-    accentQuote: 'Partner Parag Sharma • Construction & Infrastructure Disputes • Monetary Claims •',
     photo: '/BHC6.jpg',
     photoCaption: 'The Spiral Staircase',
   },
@@ -54,7 +50,6 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
     roman: 'IV',
     categoryTag: 'PROPERTY & REDEVELOPMENT',
     landmarkBadge: 'Mumbai & Maharashtra Advisory',
-    accentQuote: 'Redevelopment Projects • Turnkey Construction Contracts • Society Conveyancing',
     photo: '/BHC5.jpg',
     photoCaption: 'Historic Courtroom Wing',
   },
@@ -123,7 +118,6 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
               roman: `0${index + 1}`,
               categoryTag: 'LEGAL COUNSEL',
               landmarkBadge: 'Specialized Practice Bench',
-              accentQuote: practice.shortDesc,
               photo: '/BHC8.jpg',
               photoCaption: 'Bombay High Court Quadrangle',
             };
@@ -182,7 +176,7 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
 
                   {/* Subtitle / Focus Moniker */}
                   <p className="text-[11px] text-[#D4AF60] font-medium tracking-wide mt-1.5 italic leading-snug relative z-10">
-                    {meta.accentQuote}
+                    {practice.focusLine}
                   </p>
 
                   {/* Expanding Gold Divider Accent */}

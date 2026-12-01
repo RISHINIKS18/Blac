@@ -29,6 +29,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     fullDesc:
       'Commanding advocacy spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums. Our practice covers the complete litigation process, from legal advice and drafting to representation, hearings, and resolution of disputes.',
     iconName: 'Scale',
+    focusLine: 'Spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak',
     keyServices: [
       'Supreme Court of India & Bombay High Court Representation',
       'National Company Law Tribunal (NCLT & NCLAT)',
@@ -45,6 +46,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     fullDesc:
       'Headed by Ms. Shirin Hormuzdi with over two decades of transactional leadership, our corporate department advises multinational corporations, public sector undertakings, and private developers on sophisticated conveyancing, bespoke contracts, non-disclosure agreements, title reports, and corporate governance.',
     iconName: 'Briefcase',
+    focusLine: 'Ms. Shirin Hormuzdi • Sophisticated Conveyancing • Bespoke Contracts & NDAs',
     keyServices: [
       'Sophisticated Conveyancing & Title Reports',
       'Bespoke Contracts & Non-Disclosure Agreements (NDAs)',
@@ -60,6 +62,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     fullDesc:
       'Our Arbitration and Alternative Dispute Resolution practice focuses on the effective and efficient resolution of commercial and contractual disputes. The Firm is presently engaged in ongoing arbitration and mediation proceedings and has extensive experience in representing clients in construction and infrastructure arbitrations, as well as disputes arising from a wide range of commercial and contractual arrangements.\n\nOur experience includes advising and representing clients at various stages of arbitral proceedings, including pre-arbitration strategy, invocation of arbitration, drafting of pleadings and applications, evidence, cross-examination, hearings, interim reliefs, and enforcement and challenge of arbitral awards. We also assist clients in mediation, conciliation and negotiated settlements, with an emphasis on achieving practical and commercially viable resolutions.',
     iconName: 'Gavel',
+    focusLine: 'Partner Parag Sharma • Construction & Infrastructure Disputes • Monetary Claims •',
     keyServices: [
       'Construction & Infrastructure Disputes',
       'Monetary Claims & Commercial Contractual Matters',
@@ -75,6 +78,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     fullDesc:
       'Our Real Estate practice covers the entire range of property-related legal work, including drafting and negotiation of development and construction agreements, turnkey project contracts, redevelopment arrangements, conveyance of property in favour of co-operative housing societies, and advising on property transactions. We represent developers, housing societies, and corporate clients in real estate matters across Mumbai and Maharashtra.',
     iconName: 'Building2',
+    focusLine: 'Redevelopment Projects • Turnkey Construction Contracts • Society Conveyancing',
     keyServices: [
       'Development & Construction Agreements',
       'Turnkey Project Contracts & Redevelopment Arrangements',
