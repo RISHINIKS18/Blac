@@ -136,47 +136,68 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigateHome }) => {
           </div>
 
           <div className="space-y-4">
-            {CAREER_OPENINGS_DATA.map((job) => (
-              <div
-                key={job.id}
-                className="bg-[#FFFDF9] border border-[#E5D7BC] p-6 rounded-sm hover:border-[#9A7228] hover:shadow-md transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9A7228] bg-[#FAF6EC] px-2.5 py-0.5 rounded-xs border border-[#E5D7BC]">
-                      {job.department}
-                    </span>
-                    <span className="text-xs text-[#64748B] font-mono">
-                      {job.experience}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0D2E3A]">
-                    {job.title}
-                  </h3>
-
-                  <div className="flex items-center gap-4 text-xs text-[#526071]">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#9A7228]" /> {job.location}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#9A7228]" /> {job.type}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedJob(job)}
-                    className="px-5 py-2.5 bg-[#0C3844] hover:bg-[#07242D] text-white text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors flex items-center gap-2 cursor-pointer border border-[#9A7228]/40"
+            {CAREER_OPENINGS_DATA.length === 0 ? (
+              <div className="bg-[#FFFDF9] border border-[#E5D7BC] p-8 sm:p-12 text-center rounded-sm space-y-3">
+                <Shield className="w-10 h-10 text-[#9A7228] mx-auto opacity-75" />
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0D2E3A]">
+                  No Open Positions at Present
+                </h3>
+                <p className="text-xs sm:text-sm text-[#526071] max-w-md mx-auto font-sans leading-relaxed">
+                  We are always open to exceptional legal talent, chamber associates, and interns. You may submit your curriculum vitae and cover note directly to our recruitment desk.
+                </p>
+                <div className="pt-2">
+                  <a
+                    href="mailto:litigation@blac.co.in"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0C3844] hover:bg-[#07242D] text-white text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors shadow-xs"
                   >
-                    <span>Apply Now</span>
+                    <span>Email CV: litigation@blac.co.in</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#E5C178]" />
-                  </button>
+                  </a>
                 </div>
               </div>
-            ))}
+            ) : (
+              CAREER_OPENINGS_DATA.map((job) => (
+                <div
+                  key={job.id}
+                  className="bg-[#FFFDF9] border border-[#E5D7BC] p-6 rounded-sm hover:border-[#9A7228] hover:shadow-md transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#9A7228] bg-[#FAF6EC] px-2.5 py-0.5 rounded-xs border border-[#E5D7BC]">
+                        {job.department}
+                      </span>
+                      <span className="text-xs text-[#64748B] font-mono">
+                        {job.experience}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0D2E3A]">
+                      {job.title}
+                    </h3>
+
+                    <div className="flex items-center gap-4 text-xs text-[#526071]">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#9A7228]" /> {job.location}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#9A7228]" /> {job.type}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedJob(job)}
+                      className="px-5 py-2.5 bg-[#0C3844] hover:bg-[#07242D] text-white text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors flex items-center gap-2 cursor-pointer border border-[#9A7228]/40"
+                    >
+                      <span>Apply Now</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#E5C178]" />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
 
@@ -191,10 +212,10 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigateHome }) => {
             </p>
           </div>
           <a
-            href="mailto:careers@blac.co.in"
+            href="mailto:litigation@blac.co.in"
             className="px-6 py-3 bg-[#D4AF60] hover:bg-[#E5C178] text-[#08232C] text-xs font-bold uppercase tracking-wider rounded-xs transition-colors shrink-0 shadow-xs"
           >
-            Email CV: careers@blac.co.in
+            Email CV: litigation@blac.co.in
           </a>
         </div>
       </div>

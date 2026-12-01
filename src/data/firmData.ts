@@ -25,9 +25,9 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     id: 'litigation',
     title: 'Litigation',
     shortDesc:
-      'Commanding advocacy spearheaded by Partner Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums.',
+      'Commanding advocacy spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums.',
     fullDesc:
-      'Commanding advocacy spearheaded by Partner Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums. Our practice covers the complete litigation process, from legal advice and drafting to representation, hearings, and resolution of disputes.',
+      'Commanding advocacy spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak and our seasoned litigation team. Representing Clients across Supreme Court of India, Bombay High Court, National Company Law Tribunal (NCLT), City Civil and Sessions Courts and advising them in civil, commercial, corporate, banking, regulatory, and arbitration matters before courts, tribunals, and other legal forums. Our practice covers the complete litigation process, from legal advice and drafting to representation, hearings, and resolution of disputes.',
     iconName: 'Scale',
     keyServices: [
       'Supreme Court of India & Bombay High Court Representation',
@@ -51,7 +51,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Corporate Governance & Transactional Advisory',
       'Multinational Corporations, PSUs & Private Developers Counsel'
     ]
-    // Representation benchmark matter – REMOVE
   },
   {
     id: 'adr',
@@ -70,7 +69,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'real-estate',
-    title: 'Real estate, Redevelopment projects, construction contracts, conveyancing',
+    title: 'Real Estate, Redevelopment Projects, Construction Contracts & Conveyancing',
     shortDesc:
       'Our Real Estate practice covers the entire range of property-related legal work, including drafting and negotiation of development and construction agreements, turnkey project contracts, redevelopment arrangements, conveyance of property in favour of co-operative housing societies, and advising on property transactions. We represent developers, housing societies, and corporate clients in real estate matters across Mumbai and Maharashtra.',
     fullDesc:
@@ -430,44 +429,7 @@ export const FIRM_UPDATES_DATA: FirmUpdate[] = [
   }
 ];
 
-export const CAREER_OPENINGS_DATA: JobOpening[] = [
-  {
-    id: 'pos-1',
-    title: 'Associate / Senior Associate – High Court & Commercial Litigation',
-    department: 'Litigation Practice Group',
-    location: 'Mumbai (Fort Office)',
-    type: 'Full-Time',
-    experience: '3–7 Years PQE',
-    description: 'Lead trial research, pleadings drafting, briefing senior counsels, and appearing before the Bombay High Court, NCLT, and City Civil Courts.'
-  },
-  {
-    id: 'pos-2',
-    title: 'Associate – Corporate Conveyancing & Real Estate Contracts',
-    department: 'Corporate Department',
-    location: 'Mumbai / Pune Network Office',
-    type: 'Full-Time',
-    experience: '2–5 Years PQE',
-    description: 'Drafting commercial contracts, NDAs, title search diligence, and redevelopment project documentation under Ms. Shirin Hormuzdi.'
-  },
-  {
-    id: 'pos-3',
-    title: 'Associate – Commercial Arbitration & SRA Disputes',
-    department: 'ADR & Real Estate',
-    location: 'Mumbai Office',
-    type: 'Full-Time',
-    experience: '2–5 Years PQE',
-    description: 'Handling statement of claims, arbitration hearings, evidence filing, and slum rehabilitation authority dispute resolution.'
-  },
-  {
-    id: 'pos-4',
-    title: 'Internship & Judicial Clerkship Program',
-    department: 'Chambers of BLAC Co.',
-    location: 'Mumbai / Pune / Delhi',
-    type: 'Internship (4–8 Weeks)',
-    experience: 'Law Students (3rd–5th Year)',
-    description: 'Immersive courtroom exposure, statutory drafting, citation research, and arbitration file preparation with founding partners.'
-  }
-];
+export const CAREER_OPENINGS_DATA: JobOpening[] = [];
 
 export const AUTHORITY_METRICS = [
   { label: 'Cumulative Litigation & Deal Track Record', value: '₹40,000+ Cr' },

@@ -29,8 +29,8 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
   'litigation': {
     roman: 'I',
     categoryTag: 'TRIAL & APPELLATE ADVOCACY',
-    landmarkBadge: 'Spearheaded by Partner Aditi Phatak',
-    accentQuote: 'Partner Aditi Phatak • Supreme Court • High Court • Benchmark: Abhyudaya Bank',
+    landmarkBadge: 'Spearheaded by Partners Mr. Parag Sharma & Ms. Aditi Phatak',
+    accentQuote: 'Spearheaded by Partners Mr. Parag Sharma & Ms. Aditi Phatak • Supreme Court • High Court',
     photo: '/BHC1.jpg',
     photoCaption: 'Advocates at Court Balcony',
   },
@@ -45,8 +45,8 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
   'adr': {
     roman: 'III',
     categoryTag: 'ARBITRATION & MEDIATION',
-    landmarkBadge: 'Domestic Arbitrations & Mediation',
-    accentQuote: 'Construction & Infrastructure Disputes • Monetary Claims • Award Enforcement',
+    landmarkBadge: 'Partner Parag Sharma • Construction & Infrastructure Disputes • Monetary Claims •',
+    accentQuote: 'Partner Parag Sharma • Construction & Infrastructure Disputes • Monetary Claims •',
     photo: '/BHC6.jpg',
     photoCaption: 'The Spiral Staircase',
   },
@@ -176,7 +176,7 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
                   </div>
 
                   {/* Bold Practice Headline */}
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-white tracking-tight leading-snug group-hover:text-[#F6E8C3] transition-colors relative z-10 min-h-[3.25rem] flex items-center">
+                  <h3 className="font-serif text-sm sm:text-base md:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#F6E8C3] transition-colors relative z-10 line-clamp-2">
                     {practice.title}
                   </h3>
 

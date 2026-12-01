@@ -10,11 +10,6 @@ interface HeroImage {
 
 const HERO_IMAGES: HeroImage[] = [
   {
-    src: '/BHC.png',
-    title: 'Bombay High Court Illuminated Facade',
-    sub: 'Mumbai Seat of Justice',
-  },
-  {
     src: '/BHC8.jpg',
     title: 'Gothic Revival West Elevation',
     sub: 'Historic Judicial Quarter, Fort',
@@ -25,9 +20,24 @@ const HERO_IMAGES: HeroImage[] = [
     sub: 'Advocates & Counsel Quarters',
   },
   {
+    src: '/BHC2.jpg',
+    title: 'Historic Portico & Corridors',
+    sub: 'Chambers of Legal Heritage',
+  },
+  {
+    src: '/BHC3.jpg',
+    title: 'Architectural Vaults & Archways',
+    sub: 'Bombay High Court Heritage',
+  },
+  {
     src: '/BHC4.jpg',
     title: 'Carved Gothic Archways & Colonnades',
     sub: 'Architectural Heritage of Bombay Law',
+  },
+  {
+    src: '/BHC5.jpg',
+    title: 'Courtroom Wings & Corridors',
+    sub: 'Judicial Precinct Mumbai',
   },
   {
     src: '/BHC6.jpg',
@@ -35,21 +45,51 @@ const HERO_IMAGES: HeroImage[] = [
     sub: 'Library & Archival Halls',
   },
   {
+    src: '/BHC7.jpg',
+    title: 'Gothic Windows & Stonework',
+    sub: 'Facade & Architectural Detail',
+  },
+  {
+    src: '/BHC9.jpg',
+    title: 'Fort Legal Precinct Quarters',
+    sub: 'Mumbai High Court Environs',
+  },
+  {
+    src: '/BHC10.jpg',
+    title: 'Stained Glass & High Ceilings',
+    sub: 'Judicial Chambers & Halls',
+  },
+  {
+    src: '/BHC11.jpg',
+    title: 'Verandahs & Historic Archways',
+    sub: 'Advocates Walkways',
+  },
+  {
+    src: '/BHC12.jpg',
+    title: 'Pillared Porticos & Stone Carvings',
+    sub: 'Bombay Legal Landmark',
+  },
+  {
+    src: '/BHC13.jpg',
+    title: 'Heritage Stairwells & Corridors',
+    sub: 'Chambers of Justice',
+  },
+  {
+    src: '/BHC14.jpg',
+    title: 'Gothic Arches & Quadrangle',
+    sub: 'Fort Judicial District',
+  },
+  {
     src: '/BHC15.jpg',
     title: 'Fort Legal Precinct Quadrangle',
     sub: 'Mumbai • Pune • Delhi Network',
-  },
-  {
-    src: '/BHC2.jpg',
-    title: 'Historic Portico & Corridors',
-    sub: 'Chambers of Legal Heritage',
   },
 ];
 
 export const Hero: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Continuous auto-scroll slideshow across high court background imagery
+  // Continuous auto-scroll slideshow across 15 high court background imagery
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length);

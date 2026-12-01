@@ -15,6 +15,38 @@ export default function LandingPage() {
   const [currentPage, setCurrentPage] = useState('home');
   const [isBelowHero, setIsBelowHero] = useState(false);
 
+  // Dynamic SEO page title and description syncing for client-side navigation
+  useEffect(() => {
+    if (currentPage === 'about') {
+      document.title = 'About Us & Leadership | Bombay Litigation And Corporate Co. (BLAC Co.)';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Learn about Bombay Litigation And Corporate Co. (BLAC Co.), our leadership under Mr. Parag Sharma, Aditi Phatak, and Shirin Hormuzdi, and our legal heritage.'
+        );
+      }
+    } else if (currentPage === 'careers') {
+      document.title = 'Careers & Opportunities | Bombay Litigation And Corporate Co. (BLAC Co.)';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Explore legal careers, internships, and opportunities with Bombay Litigation And Corporate Co. (BLAC Co.) across Mumbai, Pune, and Delhi.'
+        );
+      }
+    } else {
+      document.title = 'Bombay Litigation And Corporate Co. (BLAC Co.) | Law Firm Mumbai, Pune, Delhi';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'BLAC Co. is a premier Indian law firm offering strategic counsel in Litigation, Corporate Law, Arbitration & ADR, and Real Estate across Mumbai, Pune & Delhi.'
+        );
+      }
+    }
+  }, [currentPage]);
+
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY || document.documentElement.scrollTop;

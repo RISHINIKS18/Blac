@@ -57,7 +57,7 @@ export const PracticeModal: React.FC<PracticeModalProps> = ({ practice, onClose,
               </span>
               <h3
                 id="practice-modal-title"
-                className="font-serif text-base sm:text-lg md:text-xl font-bold tracking-tight text-white leading-tight truncate"
+                className="font-serif text-sm sm:text-base md:text-lg font-bold tracking-tight text-white leading-tight"
               >
                 {practice.title}
               </h3>

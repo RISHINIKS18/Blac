@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => handleNavClick('home', 'practice')}
-                    className="hover:text-[#D4AF60] transition-colors block truncate text-left cursor-pointer"
+                    className="hover:text-[#D4AF60] transition-colors block text-left cursor-pointer break-words leading-snug"
                   >
                     {p.title}
                   </button>

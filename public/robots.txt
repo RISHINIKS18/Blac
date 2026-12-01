@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Host
+Host: https://blac.co.in
+
+# Sitemap
+Sitemap: https://blac.co.in/sitemap.xml
