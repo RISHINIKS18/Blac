@@ -35,7 +35,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'City Civil and Sessions Courts Advocacy',
       'Civil, Commercial, Corporate, Banking, Regulatory & Arbitration Matters'
     ],
-    notableDeals: 'Abhyudaya Bank'
+    notableDeals: 'Reunion Private Limited vs Reserve Bank Of India And Anr on 26 October, 2026'
   },
   {
     id: 'corporate',

@@ -30,7 +30,7 @@ const TITLE_CARD_METAS: Record<string, TitleCardMeta> = {
     roman: 'I',
     categoryTag: 'TRIAL & APPELLATE ADVOCACY',
     landmarkBadge: 'Spearheaded by Partners Mr. Parag Sharma & Ms. Aditi Phatak',
-    accentQuote: 'Spearheaded by Partners Mr. Parag Sharma & Ms. Aditi Phatak • Supreme Court • High Court',
+    accentQuote: 'Spearheaded by our Partners Mr. Parag Sharma and Ms. Aditi Phatak',
     photo: '/BHC1.jpg',
     photoCaption: 'Advocates at Court Balcony',
   },
@@ -138,7 +138,7 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
                 <div className="h-1 w-full bg-gradient-to-r from-[#9A7228] via-[#E5C178] to-[#9A7228] opacity-80 group-hover:opacity-100 transition-opacity" />
 
                 {/* 1. Title Card Header Plaque with Authentic BHC Architecture */}
-                <div className="relative bg-gradient-to-br from-[#092730] via-[#0C3844] to-[#061D24] p-5 sm:p-6 text-white border-b border-[#9A7228]/40 overflow-hidden">
+                <div className="relative bg-gradient-to-br from-[#092730] via-[#0C3844] to-[#061D24] p-5 sm:p-6 text-white border-b border-[#9A7228]/40 overflow-hidden md:min-h-[250px]">
                   {/* Authentic Bombay High Court Photographic Backdrop Accent */}
                   <div className="absolute inset-0 pointer-events-none opacity-20 group-hover:opacity-35 transition-opacity duration-500 overflow-hidden">
                     <img
@@ -156,11 +156,11 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
 
                   {/* Top Bar: Roman Numeral Monogram & Category Plaque */}
                   <div className="flex items-center justify-between gap-2 mb-4 relative z-10">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-xs bg-[#061D24] border border-[#D4AF60]/60 text-[#E5C178] text-xs font-serif font-bold tracking-wider shadow-2xs">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="px-2 shrink-0 py-0.5 rounded-xs bg-[#061D24] border border-[#D4AF60]/60 text-[#E5C178] text-xs font-serif font-bold tracking-wider shadow-2xs">
                         {meta.roman}
                       </span>
-                      <span className="text-[10px] font-mono tracking-widest text-[#E5C178] uppercase truncate max-w-[200px]">
+                      <span className="text-[10px] font-mono tracking-widest text-[#E5C178] uppercase">
                         {meta.categoryTag}
                       </span>
                     </div>
@@ -176,17 +176,17 @@ export const Capabilities: React.FC<CapabilitiesProps> = ({ onSelectPractice, on
                   </div>
 
                   {/* Bold Practice Headline */}
-                  <h3 className="font-serif text-sm sm:text-base md:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#F6E8C3] transition-colors relative z-10 line-clamp-2">
+                  <h3 className="font-serif text-sm sm:text-base md:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#F6E8C3] transition-colors relative z-10">
                     {practice.title}
                   </h3>
 
                   {/* Subtitle / Focus Moniker */}
-                  <p className="text-[11px] text-[#D4AF60] font-medium tracking-wide mt-1.5 italic line-clamp-1 relative z-10">
+                  <p className="text-[11px] text-[#D4AF60] font-medium tracking-wide mt-1.5 italic leading-snug relative z-10">
                     {meta.accentQuote}
                   </p>
 
                   {/* Expanding Gold Divider Accent */}
-                  <div className="w-10 h-[2px] bg-[#9A7228] mt-3 group-hover:w-16 transition-all duration-300" />
+                  <div className="relative z-10 w-10 h-[2px] bg-[#9A7228] mt-3 group-hover:w-16 transition-all duration-300" />
                 </div>
 
                 {/* 2. Title Card Body Content (No Core Disciplines, No Representative Practice) */}

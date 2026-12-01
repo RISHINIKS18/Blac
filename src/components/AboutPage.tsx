@@ -23,15 +23,15 @@ interface AboutPageProps {
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onOpenConsultation }) => {
   return (
-    <div className="bg-[#FAF6EC] min-h-screen text-[#0D2E3A] pt-24 pb-20">
+    <div className="bg-[#FAF6EC] min-h-screen text-[#0D2E3A] pb-20">
       {/* Hero Banner with BHC Heritage Accent */}
-      <section className="relative bg-gradient-to-r from-[#092730] via-[#0C3844] to-[#061D24] text-white py-16 sm:py-24 border-b border-[#9A7228]/40 overflow-hidden">
+      <section className="relative bg-gradient-to-r from-[#092730] via-[#0C3844] to-[#061D24] text-white pt-32 pb-16 sm:pt-40 sm:pb-24 border-b border-[#9A7228]/40 overflow-hidden">
         {/* Background photo watermark */}
         <div className="absolute inset-0 opacity-25 pointer-events-none">
           <img
             src="/BHC8.jpg"
             alt="Bombay High Court Grand Elevation"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[center_35%]"
           />
         </div>
 
@@ -44,7 +44,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onOpenCons
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
-            Bombay Litigation And Corporate Co. (BLAC Co.)
+            Bombay Litigation And Corporate Co.{' '}
+            <span className="whitespace-nowrap">(BLAC Co.)</span>
           </h1>
           <p className="text-sm sm:text-lg text-[#E5D7BC] max-w-3xl font-sans leading-relaxed">
             A premier law firm offering comprehensive legal counsel across diverse practice areas—from inception to resolution and beyond.
@@ -167,7 +168,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigateHome, onOpenCons
                   <div className="px-3.5 py-2.5 bg-[#F5EEDC] border-l-3 border-[#9A7228] rounded-r-xs flex items-center gap-2">
                     <Award className="w-4 h-4 text-[#9A7228] shrink-0" />
                     <span className="text-xs font-semibold text-[#0D2E3A]">
-                      Representative Benchmark Matter &ndash; Abhyudaya Bank
+                      Representative Benchmark Judgement &ndash; Reunion Private Limited vs Reserve Bank Of India And Anr on 26 October, 2026
                     </span>
                   </div>
                 </div>
