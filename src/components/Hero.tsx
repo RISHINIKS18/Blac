@@ -4,83 +4,120 @@ import { ChevronRight, Shield } from 'lucide-react';
 
 interface HeroImage {
   src: string;
+  /** object-position: where the subject of the tall portrait photo sits */
+  focus: string;
+  /** slow drift while the slide is on screen */
+  motion: 'down' | 'up' | 'zoom';
   title: string;
   sub: string;
 }
 
+const SLIDE_MS = 6000;
+const FADE_MS = 1200;
+
 const HERO_IMAGES: HeroImage[] = [
   {
     src: '/BHC8.jpg',
+    focus: '50% 30%',
+    motion: 'down',
     title: 'Gothic Revival West Elevation',
     sub: 'Historic Judicial Quarter, Fort',
   },
   {
     src: '/BHC1.jpg',
+    focus: '50% 30%',
+    motion: 'down',
     title: 'Colonnaded Balconies & Chambers',
     sub: 'Advocates & Counsel Quarters',
   },
   {
     src: '/BHC2.jpg',
+    focus: '50% 20%',
+    motion: 'down',
     title: 'Historic Portico & Corridors',
     sub: 'Chambers of Legal Heritage',
   },
   {
     src: '/BHC3.jpg',
+    focus: '50% 30%',
+    motion: 'down',
     title: 'Architectural Vaults & Archways',
     sub: 'Bombay High Court Heritage',
   },
   {
     src: '/BHC4.jpg',
+    focus: '50% 40%',
+    motion: 'down',
     title: 'Carved Gothic Archways & Colonnades',
     sub: 'Architectural Heritage of Bombay Law',
   },
   {
     src: '/BHC5.jpg',
+    focus: '50% 42%',
+    motion: 'down',
     title: 'Courtroom Wings & Corridors',
     sub: 'Judicial Precinct Mumbai',
   },
   {
     src: '/BHC6.jpg',
+    focus: '50% 50%',
+    motion: 'zoom',
     title: 'Historic Spiral Staircase',
     sub: 'Library & Archival Halls',
   },
   {
     src: '/BHC7.jpg',
+    focus: '50% 45%',
+    motion: 'up',
     title: 'Gothic Windows & Stonework',
     sub: 'Facade & Architectural Detail',
   },
   {
     src: '/BHC9.jpg',
+    focus: '50% 35%',
+    motion: 'down',
     title: 'Fort Legal Precinct Quarters',
     sub: 'Mumbai High Court Environs',
   },
   {
     src: '/BHC10.jpg',
+    focus: '50% 60%',
+    motion: 'zoom',
     title: 'Stained Glass & High Ceilings',
     sub: 'Judicial Chambers & Halls',
   },
   {
     src: '/BHC11.jpg',
+    focus: '50% 55%',
+    motion: 'zoom',
     title: 'Verandahs & Historic Archways',
     sub: 'Advocates Walkways',
   },
   {
     src: '/BHC12.jpg',
+    focus: '50% 60%',
+    motion: 'up',
     title: 'Pillared Porticos & Stone Carvings',
     sub: 'Bombay Legal Landmark',
   },
   {
     src: '/BHC13.jpg',
+    focus: '50% 30%',
+    motion: 'down',
     title: 'Heritage Stairwells & Corridors',
     sub: 'Chambers of Justice',
   },
   {
     src: '/BHC14.jpg',
+    focus: '50% 35%',
+    motion: 'down',
     title: 'Gothic Arches & Quadrangle',
     sub: 'Fort Judicial District',
   },
   {
     src: '/BHC15.jpg',
+    focus: '50% 30%',
+    motion: 'down',
     title: 'Fort Legal Precinct Quadrangle',
     sub: 'Mumbai • Pune • Delhi Network',
   },
@@ -88,15 +125,25 @@ const HERO_IMAGES: HeroImage[] = [
 
 export const Hero: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState<number | null>(null);
+  const [cycle, setCycle] = useState(0);
 
-  // Continuous auto-scroll slideshow across 15 high court background imagery
+  const goTo = (next: number) => {
+    const target = (next + HERO_IMAGES.length) % HERO_IMAGES.length;
+    if (target === currentIndex) return;
+    setPrevIndex(currentIndex);
+    setCycle((c) => c + 1);
+    setCurrentIndex(target);
+  };
+
+  // Auto-advance is driven by the progress bar's animation (see onAnimationEnd below),
+  // so the bar and the slideshow always stay in step.
+
+  // Warm the cache for the upcoming slide so cross-fades never flash
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 4500);
-
-    return () => clearInterval(interval);
-  }, []);
+    const next = new Image();
+    next.src = HERO_IMAGES[(currentIndex + 1) % HERO_IMAGES.length].src;
+  }, [currentIndex]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -105,12 +152,15 @@ export const Hero: React.FC = () => {
     }
   };
 
+  const active = HERO_IMAGES[currentIndex];
+  const pad = (n: number) => String(n).padStart(2, '0');
+
   return (
     <section
       id="about"
-      className="relative z-20 w-full min-h-[600px] md:min-h-[660px] lg:min-h-[700px] flex items-center overflow-hidden bg-[#071E28] text-white"
+      className="relative z-20 w-full min-h-[620px] md:min-h-[680px] lg:min-h-[740px] flex items-center overflow-hidden bg-[#071E28] text-white"
     >
-      {/* Auto-scrolling Multiple Hero Images Carousel Layer */}
+      {/* Auto-sliding full-bleed banner */}
       <div
         id="hero-background-image-container"
         className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none"
@@ -118,33 +168,49 @@ export const Hero: React.FC = () => {
       >
         {HERO_IMAGES.map((img, idx) => {
           const isActive = idx === currentIndex;
+          const isLeaving = idx === prevIndex;
+          const animate = isActive || isLeaving;
           return (
             <div
               key={img.src}
-              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                isActive ? 'opacity-95 sm:opacity-100 z-1' : 'opacity-0 z-0 pointer-events-none'
-              }`}
+              className="absolute inset-0 w-full h-full transition-opacity ease-in-out"
+              style={{
+                opacity: isActive ? 1 : 0,
+                zIndex: isActive ? 1 : isLeaving ? 0 : -1,
+                transitionDuration: `${FADE_MS}ms`,
+              }}
             >
-              <img
-                src={img.src}
-                alt={img.title}
-                className={`w-full h-full object-cover object-center select-none transition-transform duration-[7000ms] ease-out ${
-                  isActive ? 'scale-105' : 'scale-100'
-                }`}
-              />
+              {(animate || idx === (currentIndex + 1) % HERO_IMAGES.length) && (
+                <img
+                  key={isActive ? `active-${cycle}` : `idle-${idx}`}
+                  src={img.src}
+                  alt=""
+                  draggable={false}
+                  className={`absolute inset-x-0 top-0 w-full ${
+                    img.motion === 'zoom' ? 'h-full' : 'h-[118%]'
+                  } object-cover select-none will-change-transform ${
+                    animate ? `hero-anim-${img.motion}` : ''
+                  }`}
+                  style={
+                    {
+                      objectPosition: img.focus,
+                      '--hero-dur': `${SLIDE_MS + FADE_MS}ms`,
+                    } as React.CSSProperties
+                  }
+                />
+              )}
             </div>
           );
         })}
 
-        {/* 
-          Multi-layer gradient overlay:
-          Deep navy blend on the text side ensures crystal-clear readability
-          while allowing the illuminated court facades to remain visible.
-        */}
+        {/* Readability: deep navy on the text side, photo stays vivid on the right */}
         <div
           id="hero-gradient-overlay"
-          className="absolute inset-0 z-2 bg-gradient-to-r from-[#071E28]/95 via-[#071E28]/75 via-50% to-[#071E28]/35 sm:to-transparent"
+          className="absolute inset-0 z-2 bg-gradient-to-r from-[#071E28]/95 via-[#071E28]/70 via-45% to-[#071E28]/15"
         />
+        {/* Soft top shade under the header and bottom shade behind the slide controls */}
+        <div className="absolute inset-x-0 top-0 h-40 z-2 bg-gradient-to-b from-[#071E28]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 z-2 bg-gradient-to-t from-[#071E28]/90 via-[#071E28]/40 to-transparent" />
 
         {/* Subtle radial ambient warmth */}
         <div className="absolute top-1/4 left-1/5 w-[500px] h-[350px] bg-[#D4AF60]/10 rounded-full blur-3xl pointer-events-none z-2" />
@@ -153,8 +219,42 @@ export const Hero: React.FC = () => {
         <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF60]/50 to-transparent z-3" />
       </div>
 
+      {/* Slide caption, counter, arrows and progress */}
+      <div className="absolute inset-x-0 bottom-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-5 sm:pb-7">
+          <div className="flex items-end justify-between gap-4">
+            <div key={currentIndex} className="min-w-0 hero-caption-in hidden sm:block">
+              <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E5C178] truncate">
+                {active.sub}
+              </p>
+              <p className="font-serif text-sm text-[#FAF6EC]/90 truncate">{active.title}</p>
+            </div>
+
+            <div className="flex items-center gap-3 ml-auto shrink-0">
+              <span className="font-mono text-xs tracking-widest text-[#FAF6EC]/80 tabular-nums">
+                <span className="text-[#E5C178]">{pad(currentIndex + 1)}</span> / {pad(HERO_IMAGES.length)}
+              </span>
+            </div>
+          </div>
+
+          {/* Progress hairline for the current slide */}
+          <div className="mt-4 h-[2px] w-full bg-white/15 overflow-hidden rounded-full">
+            <div
+              key={`${currentIndex}-${cycle}`}
+              className="h-full bg-[#E5C178] hero-progress"
+              onAnimationEnd={() => goTo(currentIndex + 1)}
+              style={
+                {
+                  '--hero-dur': `${SLIDE_MS}ms`,
+                } as React.CSSProperties
+              }
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Hero Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-28 sm:pb-32 w-full">
         <div className="max-w-2xl lg:max-w-3xl">
           {/* Institution Pre-title Badge */}
           <motion.div
